@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_HOME}/hooks/caveman-session-start.sh",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash(rm -rf*)",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "rm -rf detected. Confirm target directory before proceeding."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash(git push*-f*)|Bash(git push*--force*)",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Force push detected. Confirm you want to rewrite remote history."
+          }
+        ]
+      }
+    ]
+  }
+}
